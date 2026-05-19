@@ -1,0 +1,50 @@
+<div class="admin-container">
+  <h2>Gerenciamento de Usuários</h2>
+
+  <!-- Mensagem de feedback -->
+  <p *ngIf="mensagem()" class="mensagem">{{ mensagem() }}</p>
+
+  <!-- Formulário de criação -->
+  <div class="form-criar">
+    <h3>Novo Usuário</h3>
+    <input [(ngModel)]="campoNome"  placeholder="Nome"  class="lg-text-input" />
+    <input [(ngModel)]="campoSenha" placeholder="Senha" class="lg-text-input" type="password" />
+    <button class="btn-primary" (click)="CREATE_usuario()">Criar Usuário</button>
+  </div>
+
+  <!-- Tabela de usuários -->
+  <table class="tabela-usuarios">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Senha</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of listaUsuarios()">
+
+        <!-- Modo visualização -->
+        <ng-container *ngIf="usuarioEmEdicao()?._id !== u._id">
+          <td>{{ u.nome }}</td>
+          <td>{{ u.senha }}</td>
+          <td>
+            <button class="btn-editar"  (click)="iniciarEdicao(u)">Editar</button>
+            <button class="btn-remover" (click)="DELETE_usuario(u)">Remover</button>
+          </td>
+        </ng-container>
+
+        <!-- Modo edição inline -->
+        <ng-container *ngIf="usuarioEmEdicao()?._id === u._id">
+          <td><input [(ngModel)]="usuarioEmEdicao()!.nome"  class="lg-text-input" /></td>
+          <td><input [(ngModel)]="usuarioEmEdicao()!.senha" class="lg-text-input" type="password" /></td>
+          <td>
+            <button class="btn-primary"  (click)="UPDATE_usuario()">Salvar</button>
+            <button class="btn-remover"  (click)="cancelarEdicao()">Cancelar</button>
+          </td>
+        </ng-container>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
